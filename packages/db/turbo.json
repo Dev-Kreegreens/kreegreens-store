@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "db:generate": { "env": ["DIRECT_URL", "DATABASE_URL"] },
+    "db:migrate": { "env": ["DIRECT_URL", "DATABASE_URL"] },
+    "build": { "env": ["DIRECT_URL", "DATABASE_URL"] },
+    "typecheck": { "dependsOn": ["db:generate"] }
+  }
+}

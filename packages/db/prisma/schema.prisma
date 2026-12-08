@@ -1,0 +1,24 @@
+// Kreegreens store schema.
+// Next step (Code tab, setup step 4): copy the old site's models in here, apply the Design-tab
+// fixes (@default(now()) on createdAt, @default(uuid()) on Plan.id, money in integer paise),
+// then add the commerce tables from the Design tab's data model.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+  // The store lives in its own Postgres schema; the old site keeps "public" untouched.
+  schemas  = ["store"]
+}
+
+// Placeholder so `prisma generate` works on day one. Replace with the real models.
+model HealthCheck {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  @@schema("store")
+}

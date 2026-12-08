@@ -1,0 +1,26 @@
+{
+  "name": "@kreegreens/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:studio": "prisma studio",
+    "build": "prisma generate",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1"
+  },
+  "devDependencies": {
+    "@kreegreens/config": "workspace:*",
+    "@types/node": "^22",
+    "dotenv": "^17",
+    "prisma": "^7.10.1",
+    "typescript": "^5"
+  }
+}

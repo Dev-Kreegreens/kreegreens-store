@@ -1,0 +1,24 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Expo / React Native works most reliably with a flat node_modules in a pnpm monorepo
+nodeLinker: hoisted
+
+# Packages allowed to run install scripts (Prisma downloads its engines; sharp/unrs-resolver
+# were turned off by create-next-app and stay off)
+allowBuilds:
+  prisma: true
+  "@prisma/engines": true
+  esbuild: true
+  sharp: false
+  unrs-resolver: false
+
+# dotenv asks to add AI agent skills; not needed
+permissions:
+  dotenv:
+    skills: false
+
+# helmet 8.3.1 is newer than pnpm's minimum release age; allowed on purpose
+minimumReleaseAgeExclude:
+  - helmet@8.3.1

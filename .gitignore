@@ -1,0 +1,19 @@
+node_modules
+.turbo
+.next
+dist
+out
+build
+coverage
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+# Expo
+.expo
+# Prisma generated client
+packages/db/src/generated
+# Supabase local
+supabase/.branches
+supabase/.temp
