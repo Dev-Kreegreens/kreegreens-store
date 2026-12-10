@@ -37,4 +37,4 @@ pnpm dev                 # web + admin + api together
 
 ## Branches
 
-`main` = production, `develop` = staging, feature branches through pull requests.
+`main` = production, `dev` = staging, feature branches through pull requests.
